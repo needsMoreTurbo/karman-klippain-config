@@ -1,3 +1,17 @@
+## 2026-11-29 — PARK's lift is capped at absolute Z80 (`park_max_z`)
+**Decision:** `PARK` (overrides.cfg) still lifts by the relative `park_lift_z` (50), but no higher
+than `park_max_z` (80, variables.cfg, toolhead coordinates). At or above the ceiling it hops at most
+2 mm, so a pause on a tall part still clears the top layer. It never moves down.
+**Why:** on back-to-back prints the toolhead climbed to nearly Z max during START_PRINT. Four
+`PARK` calls run with no absolute move between them: END_PRINT, the end cooldown wipe,
+`_KLIPPAIN_MMU_INIT` and the start hot wipe. Motors stay on (`disable_motors_in_end_print: False`), so
+`_CG28` doesn't re-home. A warm bed skips the bed soak's absolute `G0 Z50`. Each call added 50 mm,
+limited only by the axis maximum (289 on Z max 290). Umbilical/PTFE clearance up there is unmeasured
+(td-f10335). The cap goes in `PARK` itself because every caller goes through it, including
+Klippain's and HH's. Patching each caller would miss the next one.
+**Trade-off:** above Z80 the 2 mm hop still stacks, a few mm per call. That is acceptable. Raise
+`park_max_z` once the ceiling is measured, if more clearance over tall parts is wanted.
+
 ## 2026-11-21 — First PA web campaign: the law does not fit the CHT; campaign halted at the fit gate
 **Finding:** ABS on the 0.4 CHT BiMetal at 265 °C, box flow 7–25 mm³/s × accel 2500–15000
 (the maintainer raised the flow max from the runbook's 21 to 25, the hotend's current limit).
