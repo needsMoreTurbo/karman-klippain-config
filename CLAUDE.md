@@ -66,7 +66,10 @@ after motion-file edits.
   **Always-on** near y_max.
 - **Umbilical + PTFE above the gantry** — they limit how high Z can safely go, and the umbilical
   is the only toolhead protrusion besides the cutter arm. The clearance has **not been measured**,
-  so treat moves near Z max as unsafe until it is. **Conditional**: high Z.
+  so treat moves near Z max as unsafe until it is. `[stepper_z] position_max: 290` is an
+  **estimate** (Z max at 310 hit the frame on 2026-11-24). Measure it again after the INDX conversion.
+  `PARK` lifts relative to the current Z and is capped at absolute Z80 (`park_max_z`), because
+  stacked PARK calls used to climb to Z max (`docs/decisions.md` 2026-11-29). **Conditional**: high Z.
 - **Beacon contact always touches the same spot (175,175)** — this has already dented the smooth
   side of the gold flex plate. Suspected (not confirmed) to cause the too-close first layers: Z=0
   is set in the dent, so the rest of the plate is higher than the printer thinks. Fix in progress:
