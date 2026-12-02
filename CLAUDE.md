@@ -22,9 +22,12 @@ readlink -e config >/dev/null 2>&1 && echo "MOUNT/on-Pi" || echo "WORKSTATION CL
 - Toolhead-mounted chamber sensor named `Chamber` — reads warm/noisy, so treat it as a *cap*, not a setpoint. (In the slicer, chamber temp must be **0** on MMU filament profiles or Klippain's chamber soak blocks START_PRINT for up to 15 min.)
 - LDO 5015 under-bed fans (`[fan_generic Bed_Fans]`, pin `PF9`), controlled by the state machine in `bed_fans.cfg` (design of record: `docs/bed_fans_control.md`).
 - Rapido V2 **UHF** hotend + melt-zone extender — long melt zone, so `toolhead_residual_filament` is large (~25 mm) and purge volumes run high. Several MMU symptoms trace back to this.
-- Installed nozzle: **0.4 Bondtech CHT BiMetal** (since 2026-11). Its copper body conducts better,
-  so ABS runs **265 °C on the CHT, equal to 275 °C on the hardened-steel nozzle**. The August PA data and
-  the ABS law in `docs/pa_physics.md` were measured on hardened steel.
+- Installed nozzle: **0.4 hardened steel** (back on it as of 2026-12-01; the Bondtech CHT BiMetal
+  tried in 2026-11 is no longer installed). ABS runs **275 °C** (the CHT needed only 265 °C because
+  its copper body conducts better). The August PA data, the ABS law in `docs/pa_physics.md` and the
+  33 mm `toolhead_residual_filament` were all measured on hardened steel, so they apply directly.
+  Nozzles have been swapped more than once, so confirm which one is on before trusting
+  nozzle-dependent numbers.
 - **KAPAT** PA sweeps (pinned `a33957d` in `~/KAPAT`, web UI at `/kapat/`) read the BDPressure
   through `bdp_load_cell` (`~/auto-pa-tuning/klipper_extras`, symlinked into `klippy/extras`). Run
   `KARMAN_KAPAT` (in `kapat.cfg`). Use GRID and the bd_pressure composite K; bisect reads about 2× high
