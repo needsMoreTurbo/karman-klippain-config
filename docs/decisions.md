@@ -163,6 +163,9 @@ run it. Runbook: `docs/runbooks/kalico-migration.md` (td-079c2a).
 - **Moonraker: `[update_manager klipper]` needs `primary_branch: main` as well as `channel: stable`,
   and the checkout must be on a branch.** A detached tag checkout made Moonraker mark the repo
   invalid. `~/klipper` is on local `main`, reset to the tag (`git checkout -B main v2026.11.00`).
+  *Correction 2026-12-20:* `primary_branch` was never read here (not in Moonraker's
+  `OPTION_OVERRIDES` for the built-in klipper section) and only caused an unparsed-option warning;
+  removed. Being on a branch is what fixed validity.
 **What went wrong:** the Leviathan's flash over CAN failed at the bootloader hand-off and left it
 in Katapult with no `can0`; flashing over the Katapult USB path fixed it (`docs/mmu_can_bus.md` §4).
 **Not needed:** no config-option errors at first start, no `[danger_options]`, no Happy Hare
